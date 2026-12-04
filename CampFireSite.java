@@ -8,6 +8,7 @@ private String campSiteName;
 private int fireSize;
 private int numWood;
 private boolean isLit; 
+private Lighter lighter;
 
 //constructors 
 
@@ -15,24 +16,30 @@ public CampFireSite() {
 campSiteName = "Campsite A";
 fireSize = 5;
 numWood = 25;
-isLit = false; 
+isLit = false;
+lighter = null;
+
 } 
 
-public CampFireSite(String campSiteName, int fireSize, int numWood, boolean isLit) {
+public CampFireSite(String campSiteName, int fireSize, int numWood, boolean isLit, Lighter tyler) {
  this.campSiteName = campSiteName;
  this.fireSize = fireSize;
  this.numWood = numWood;
  this.isLit = isLit;
+ this.lighter = tyler;
  }
  
  // methods
+ public String toString() {
+ return "camp name: " + campSiteName + "fire size: " + fireSize + "wood: " + numWood + "Lighter: " + lighter;
+ }
  
  public void lightFire() {
  // this would set isLit to true and decrease numWood
  if ((fireSize > 0) && (isLit == false)) { 
  isLit = true;
  System.out.println("there was additional wood already in the pit, fire starts at " + fireSize + " units large");
- }
+ } 
  if (isLit == false) {
  fireSize += 1;
  isLit = true;
@@ -92,9 +99,13 @@ public CampFireSite(String campSiteName, int fireSize, int numWood, boolean isLi
    }
    
   }
+  public String getName() {
+  return campSiteName;
+  }
   
   public static void main(String[] args) {
-  CampFireSite cool = new CampFireSite("cool", 5, 30, true);
+  Lighter igfhter = new Lighter("igfhter");
+  CampFireSite cool = new CampFireSite("cool", 5, 30, true, igfhter);
   System.out.println(cool.isLegal());
   
   
