@@ -10,6 +10,8 @@ private int numWood;
 private boolean isLit; 
 private Lighter lighter;
 
+public static int numberOfCampSites = 0;
+
 //constructors 
 
 public CampFireSite() {
@@ -27,11 +29,15 @@ public CampFireSite(String campSiteName, int fireSize, int numWood, boolean isLi
  this.numWood = numWood;
  this.isLit = isLit;
  this.lighter = tyler;
+ numberOfCampSites++;
  }
  
  // methods
  public String toString() {
  return "camp name: " + campSiteName + "fire size: " + fireSize + "wood: " + numWood + "Lighter: " + lighter;
+ }
+ public static void howManyFires() {
+ System.out.println("there are "+ numberOfCampSites + " fires in the area.");
  }
  
  public void lightFire() {
@@ -105,8 +111,16 @@ public CampFireSite(String campSiteName, int fireSize, int numWood, boolean isLi
   
   public static void main(String[] args) {
   Lighter igfhter = new Lighter("igfhter");
+  Lighter biter = new Lighter("biter");
   CampFireSite cool = new CampFireSite("cool", 5, 30, true, igfhter);
-  System.out.println(cool.isLegal());
+  CampFireSite lame = new CampFireSite("lame", 0, 20, false, biter);
+  cool.gatherWood();
+  cool.biggerFire(5);
+  System.out.println("is cool legal? " + cool.isLegal());
+  System.out.println("is lame legal? " + lame.isLegal());
+
+  
+  howManyFires();
   
   
 
